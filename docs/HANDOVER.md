@@ -990,3 +990,13 @@
 
 **参照:** `git show f5b97a6` / `git log -1 f5b97a6`
 
+
+<!-- handover:auto:87619c746cea95b93a5dc9fcf18bca198b836361 -->
+### 2026-12-15 08:17:07 +0900 — `87619c7` — main
+
+**件名:** TinyRiff 2.0.1 (159): TinyTone 2.0.1 sound core
+
+**作者:** tone <tone@tonem4max.local>
+
+**参照:** `git show 87619c7` / `git log -1 87619c7`
+
