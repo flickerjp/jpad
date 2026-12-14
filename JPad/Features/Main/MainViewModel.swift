@@ -1325,14 +1325,29 @@ final class MainViewModel: ObservableObject {
     func presentSettings() {
         guard !isShowingSettings else { return }
 
-        // Settings presentation is an audio-state boundary. Clear the internal
-        // synth and give the render thread one short settle window before the
-        // sheet transition starts.
-        sendAllNotesOff()
+        if midiService.outputRoute == .tinyPiano {
+            sendAllNotesOff()
+        } else {
+            // AUv3 hosts can click when they receive panic/transport messages
+            // during playback, so external/Virtual MIDI gets a note release only.
+            releasePerformanceForSettingsTransition()
+        }
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .milliseconds(300))
             self?.isShowingSettings = true
         }
+    }
+
+    private func releasePerformanceForSettingsTransition() {
+        isHoldEnabled = false
+        playingPadID = nil
+        holdLatchedPadID = nil
+        pendingExternalClockRiffPadID = nil
+        externalClockRiffStartGeneration += 1
+        sequencerEngine.stopAll()
+        markPendingTransposeReadyIfNeeded()
+        midiService.releaseActiveNotesForSettingsTransition()
+        midiService.preparePreviewAudioIfNeeded()
     }
 
     func updateVelocity(_ newVelocity: Double) {

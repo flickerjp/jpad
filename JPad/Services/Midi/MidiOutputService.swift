@@ -6,6 +6,7 @@ private struct TinyToneSharedPatchReference: Decodable {
     let id: String
     let patchName: String
     let fileName: String
+    let kind: TinyTonePresetKind?
 }
 
 private struct TinyToneSharedPatchIndex: Decodable {
@@ -42,6 +43,11 @@ private enum TinyToneSharedPatchLibrary {
         return index.items.filter {
             FileManager.default.fileExists(atPath: patchesURL.appendingPathComponent($0.fileName).path)
         }
+    }
+
+    static func data(for entry: TinyToneSharedPatchReference) -> Data? {
+        guard let patchesURL else { return nil }
+        return try? Data(contentsOf: patchesURL.appendingPathComponent(entry.fileName))
     }
 
     static func patchData(id: String) throws -> Data {
@@ -1097,6 +1103,32 @@ final class MidiOutputService: ObservableObject {
         transmitUtilityMessages(messages)
     }
 
+    /// Settings transitions should release currently tracked notes without
+    /// sending panic-style controller/transport messages to AUv3 hosts.
+    func releaseActiveNotesForSettingsTransition() {
+        activeNotesByPad.removeAll()
+        previewEngine.allNotesOff()
+
+        guard outputRoute != .tinyPiano else {
+            soundingNoteCounts.removeAll()
+            return
+        }
+
+        guard ensureMidiOutputReady() else {
+            soundingNoteCounts.removeAll()
+            return
+        }
+
+        var messages: [[UInt8]] = []
+        for note in soundingNoteCounts.keys.sorted() {
+            messages.append(MidiMessageBuilder.noteOff(note: note, channel: outputChannelIndex))
+        }
+        soundingNoteCounts.removeAll()
+
+        guard !messages.isEmpty else { return }
+        dispatch(messages)
+    }
+
     private func applyDefaultRouting() {
         switch outputRoute {
         case .tinyPiano:
@@ -1281,19 +1313,21 @@ final class MidiOutputService: ObservableObject {
     }
 
     private func refreshPreviewSoundPresetOptions() {
-        var options: [PreviewSoundPresetOption] = TinyToneFactoryPresets.orderedResourceNames.map { name in
+        var options = TinyToneFactoryPresets.programs.filter(\.isVisible).map { program in
             PreviewSoundPresetOption(
-                id: PreviewSoundPresetIDs.factoryID(resourceName: name),
-                displayName: TinyToneFactoryPresets.displayName(for: name),
-                isCustom: false
+                id: PreviewSoundPresetIDs.factoryID(resourceName: program.resourceName),
+                displayName: program.patch.patchName,
+                kind: program.isLayerSet || !program.patch.hasSinglePresetLayer ? .layerSet : .patch
             )
         }
 
-        options.append(contentsOf: TinyToneSharedPatchLibrary.availablePatches().map { patch in
-            PreviewSoundPresetOption(
-                id: PreviewSoundPresetIDs.sharedID(patchID: patch.id),
-                displayName: patch.patchName,
-                isCustom: false
+        options.append(contentsOf: TinyToneSharedPatchLibrary.availablePatches().compactMap { entry in
+            guard let data = TinyToneSharedPatchLibrary.data(for: entry),
+                  let patch = try? TinyToneJSONService.decode(data) else { return nil }
+            return PreviewSoundPresetOption(
+                id: PreviewSoundPresetIDs.sharedID(patchID: entry.id),
+                displayName: entry.patchName,
+                kind: patch.resolvedLibraryKind(entry.kind)
             )
         })
 
@@ -1303,7 +1337,7 @@ final class MidiOutputService: ObservableObject {
                 PreviewSoundPresetOption(
                     id: PreviewSoundPresetIDs.custom,
                     displayName: patch.patchName,
-                    isCustom: true
+                    kind: nil
                 )
             )
         }

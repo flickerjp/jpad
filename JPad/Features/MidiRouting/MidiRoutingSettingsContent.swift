@@ -1,4 +1,5 @@
 import SwiftUI
+import TinyToneCore
 
 /// PAD OUT 以降の MIDI ルーティング UI（設定画面・初回オンボーディングで共有）。
 struct MidiRoutingSettingsContent: View {
@@ -138,11 +139,7 @@ struct MidiRoutingSettingsContent: View {
             Spacer(minLength: 0)
             HStack(alignment: .center, spacing: 10) {
                 Menu {
-                    ForEach(midiService.previewSoundPresetOptions) { option in
-                        Button(option.displayName) {
-                            midiService.selectPreviewSoundPreset(id: option.id)
-                        }
-                    }
+                    previewSoundMenuItems
                 } label: {
                     HStack(spacing: 6) {
                         Text(selectedPreviewSoundName)
@@ -168,6 +165,26 @@ struct MidiRoutingSettingsContent: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var previewSoundMenuItems: some View {
+        let options = midiService.previewSoundPresetOptions
+        ForEach(TinyTonePresetKind.allCases) { kind in
+            let matching = options.filter { $0.kind == kind }
+            if !matching.isEmpty {
+                Section(kind.rawValue) {
+                    ForEach(matching, content: previewSoundOption)
+                }
+            }
+        }
+        ForEach(options.filter { $0.kind == nil }, content: previewSoundOption)
+    }
+
+    private func previewSoundOption(_ option: PreviewSoundPresetOption) -> some View {
+        Button(option.displayName) {
+            midiService.selectPreviewSoundPreset(id: option.id)
+        }
     }
 
     private var selectedPreviewSoundName: String {
@@ -285,11 +302,7 @@ struct MidiRoutingSettingsContent: View {
 
             HStack(alignment: .center, spacing: 12) {
                 Menu {
-                    ForEach(midiService.previewSoundPresetOptions) { option in
-                        Button(option.displayName) {
-                            midiService.selectPreviewSoundPreset(id: option.id)
-                        }
-                    }
+                    previewSoundMenuItems
                 } label: {
                     HStack(spacing: 6) {
                         Text(selectedPreviewSoundName)

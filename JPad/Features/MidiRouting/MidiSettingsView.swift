@@ -77,7 +77,11 @@ struct MidiSettingsView: View {
         }
         .onDisappear {
             midiService.setTestNoteEnabled(false)
-            midiService.sendAllNotesOff()
+            if midiService.outputRoute == .tinyPiano {
+                midiService.sendAllNotesOff()
+            } else {
+                midiService.releaseActiveNotesForSettingsTransition()
+            }
             midiService.preparePreviewAudioIfNeeded()
         }
     }

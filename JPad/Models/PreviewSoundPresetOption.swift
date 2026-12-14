@@ -1,9 +1,10 @@
 import Foundation
+import TinyToneCore
 
 struct PreviewSoundPresetOption: Identifiable, Equatable {
     let id: String
     let displayName: String
-    let isCustom: Bool
+    let kind: TinyTonePresetKind?
 }
 
 enum PreviewSoundPresetIDs {
