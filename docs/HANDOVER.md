@@ -1000,3 +1000,13 @@
 
 **参照:** `git show 87619c7` / `git log -1 87619c7`
 
+
+<!-- handover:auto:7db8e3b45d3ceb54c1c622921137d189c1b792d2 -->
+### 2026-12-25 10:55:36 +0900 — `7db8e3b` — main
+
+**件名:** Add update history (HISTORY.md)
+
+**作者:** tone <tone@tonem4max.local>
+
+**参照:** `git show 7db8e3b` / `git log -1 7db8e3b`
+
