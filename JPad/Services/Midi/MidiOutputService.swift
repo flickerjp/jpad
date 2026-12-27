@@ -1265,7 +1265,7 @@ final class MidiOutputService: ObservableObject {
         if let stored, previewSoundPresetOptions.contains(where: { $0.id == stored }) {
             resolved = stored
         } else {
-            resolved = PreviewSoundPresetIDs.tinyPiano
+            resolved = PreviewSoundPresetIDs.pianoConcert
         }
 
         selectedPreviewSoundPresetID = resolved

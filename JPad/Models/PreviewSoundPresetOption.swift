@@ -13,6 +13,7 @@ enum PreviewSoundPresetIDs {
     static let custom = "custom:imported"
     static let tinyTone = factoryID(resourceName: "TinyTone")
     static let tinyPiano = factoryID(resourceName: "TinyPiano")
+    static let pianoConcert = factoryID(resourceName: "PianoConcert")
 
     static func factoryID(resourceName: String) -> String {
         factoryPrefix + resourceName
