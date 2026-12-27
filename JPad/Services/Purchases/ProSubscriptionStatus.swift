@@ -61,9 +61,25 @@ enum ProSubscriptionStatusFetcher {
     }
     best = preferred(best, await statusFromCurrentEntitlements())
 
-    let result = best ?? .free
+    var result = best ?? .free
+    // 救済策（2026-12-27 Tone承認）: 年額サブスクの購入履歴がある人は、解約・期限切れ後も Pro のまま。
+    if !result.isActive, await hasLegacySubscriptionHistory() {
+      result = ProSubscriptionStatus(isActive: true, expirationDate: nil, willAutoRenew: nil)
+    }
     UserDefaults.standard.set(result.isActive, forKey: ProPurchaseService.purchasedAppStorageKey)
     return result
+  }
+
+  /// 年額サブスク（旧モデル）の取引履歴が1件でもあれば true。返金（revocation）分は除く。
+  @MainActor
+  private static func hasLegacySubscriptionHistory() async -> Bool {
+    for await verification in Transaction.all {
+      guard case .verified(let transaction) = verification else { continue }
+      guard transaction.productID == ProPurchaseService.yearlyProductID else { continue }
+      guard transaction.revocationDate == nil else { continue }
+      return true
+    }
+    return false
   }
 
   private static func preferred(

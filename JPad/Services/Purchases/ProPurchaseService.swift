@@ -20,11 +20,14 @@ enum ProLegalURLs {
   static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 }
 
-/// JPad Pro 年額サブスクリプション。App Store Connect の Product ID と一致させる。
+/// TinyRiff Pro 買い切り（非消耗型）。App Store Connect の Product ID と一致させる。
 @MainActor
 final class ProPurchaseService: ObservableObject {
+  static let oneTimeProductID = "com.jflickeys.jchord.pro"
+  static let legacyOneTimeProductID = "com.flickerproduct.jchord.pro"
   static let yearlyProductID = "com.jflickeys.jchord.pro.yearly"
-  static let productIDs: Set<String> = [yearlyProductID]
+  /// Pro 判定に使う全 Product ID。買い切りに加え、旧・非消耗型と年額サブスク（既存加入者の救済）を含む。
+  static let productIDs: Set<String> = [oneTimeProductID, legacyOneTimeProductID, yearlyProductID]
   static let purchasedAppStorageKey = "jchord.presetSavePurchased"
 
   @Published private(set) var product: Product?
@@ -53,13 +56,9 @@ final class ProPurchaseService: ObservableObject {
 
   func loadProduct() async {
     do {
-      let products = try await Product.products(for: [Self.yearlyProductID])
+      let products = try await Product.products(for: [Self.oneTimeProductID])
       product = products.first
-      if let subscription = products.first?.subscription {
-        isIntroductoryOfferEligible = await subscription.isEligibleForIntroOffer
-      } else {
-        isIntroductoryOfferEligible = false
-      }
+      isIntroductoryOfferEligible = false
     } catch {
       product = nil
       isIntroductoryOfferEligible = false

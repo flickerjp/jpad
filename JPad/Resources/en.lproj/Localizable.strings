@@ -93,25 +93,25 @@
 "alert.share_requires_active_set" = "Select a set in MY SETS before sharing.";
 "alert.duplicate_requires_pro" = "Duplicating sets requires Pro.";
 
-/* TinyRiff Yearly */
+/* TinyRiff Pro */
 "pro.picker.purchase" = "UPGRADE";
-"pro.picker.purchase.accessibility" = "Upgrade TinyRiff Yearly";
-"pro.upgrade.purchase_success" = "TinyRiff Yearly is now active. You can share, import, and duplicate sets.";
-"pro.upgrade.title" = "TinyRiff Yearly";
+"pro.picker.purchase.accessibility" = "Purchase TinyRiff Pro";
+"pro.upgrade.purchase_success" = "TinyRiff Pro is now active. You can share, import, and duplicate sets.";
+"pro.upgrade.title" = "TinyRiff Pro";
 "pro.upgrade.subtitle" = "Unlock more sets, duplication, and sharing for TinyRiff.";
-"pro.upgrade.annual_label" = "Annual subscription";
-"pro.upgrade.annual_price" = "%@ / year";
+"pro.upgrade.annual_label" = "One-time purchase";
+"pro.upgrade.annual_price" = "%@";
 "pro.upgrade.trial_headline" = "%@ free";
 "pro.upgrade.trial_detail" = "After your free %@, you will be charged %@ per year. Cancel anytime before renewal.";
 "pro.upgrade.trial_checkout_hint" = "New subscribers may see a free trial on Apple's purchase confirmation sheet.";
 "pro.upgrade.benefit.slots" = "Save up to 100 sets";
 "pro.upgrade.benefit.duplicate" = "Duplicate the active set";
 "pro.upgrade.benefit.share" = "Share and import sets (AirDrop, Files)";
-"pro.upgrade.purchase_button" = "Subscribe — %@ / year";
+"pro.upgrade.purchase_button" = "Buy — %@ (one-time)";
 "pro.upgrade.purchase_button_trial" = "Start Free Trial";
-"pro.upgrade.purchase_button_no_price" = "Subscribe";
-"pro.upgrade.subscription_footnote" = "Payment is charged to your Apple ID. Subscription renews every year unless canceled at least 24 hours before the period ends. Manage in Settings › Apple ID › Subscriptions.";
-"pro.upgrade.subscription_period" = "TinyRiff Yearly — 1 year, auto-renewable";
+"pro.upgrade.purchase_button_no_price" = "Buy";
+"pro.upgrade.subscription_footnote" = "Payment is charged to your Apple ID. This is a one-time purchase and does not renew.";
+"pro.upgrade.subscription_period" = "TinyRiff Pro — one-time purchase";
 "pro.upgrade.privacy_policy" = "Privacy Policy";
 "pro.upgrade.terms_of_use" = "Terms of Use";
 "pro.period.1day" = "1 day";

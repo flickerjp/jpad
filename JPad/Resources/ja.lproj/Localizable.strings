@@ -84,25 +84,25 @@
 "alert.share_requires_active_set" = "共有するには MY SETS でセットを選択してください。";
 "alert.duplicate_requires_pro" = "セットの複製には Pro が必要です。";
 
-/* TinyRiff Yearly */
+/* TinyRiff Pro */
 "pro.picker.purchase" = "アップグレード";
-"pro.picker.purchase.accessibility" = "TinyRiff Yearly をアップグレード";
-"pro.upgrade.purchase_success" = "TinyRiff Yearly が有効になりました。共有・取り込み・複製が使えます。";
-"pro.upgrade.title" = "TinyRiff Yearly";
+"pro.picker.purchase.accessibility" = "TinyRiff Pro を購入";
+"pro.upgrade.purchase_success" = "TinyRiff Pro が有効になりました。共有・取り込み・複製が使えます。";
+"pro.upgrade.title" = "TinyRiff Pro";
 "pro.upgrade.subtitle" = "TinyRiff の保存枠拡張、複製、セットの共有・取り込みが使えます。";
-"pro.upgrade.annual_label" = "年額プラン";
-"pro.upgrade.annual_price" = "年額 %@";
+"pro.upgrade.annual_label" = "買い切り";
+"pro.upgrade.annual_price" = "%@";
 "pro.upgrade.trial_headline" = "%@無料";
 "pro.upgrade.trial_detail" = "%@の無料期間終了後、年額 %@ が請求されます。更新の24時間前までに解約すれば請求されません。";
 "pro.upgrade.trial_checkout_hint" = "お試し期間がある場合、Apple の購入確認画面に表示されます（新規登録向け）。";
 "pro.upgrade.benefit.slots" = "最大 100 件まで保存";
 "pro.upgrade.benefit.duplicate" = "アクティブなセットを複製";
 "pro.upgrade.benefit.share" = "セットの共有・取り込み（AirDrop / ファイル）";
-"pro.upgrade.purchase_button" = "年額 %@ で登録";
+"pro.upgrade.purchase_button" = "買い切り %@ で購入";
 "pro.upgrade.purchase_button_trial" = "無料で試す";
-"pro.upgrade.purchase_button_no_price" = "登録する";
-"pro.upgrade.subscription_footnote" = "お支払いは Apple ID に請求されます。1 年ごとに自動更新されます。設定 › Apple ID › サブスクリプションで管理・解約できます。";
-"pro.upgrade.subscription_period" = "TinyRiff Yearly — 1年間、自動更新";
+"pro.upgrade.purchase_button_no_price" = "購入する";
+"pro.upgrade.subscription_footnote" = "お支払いは Apple ID に請求されます。一度だけのお支払いで、自動更新はありません。";
+"pro.upgrade.subscription_period" = "TinyRiff Pro — 買い切り（一度だけのお支払い）";
 "pro.upgrade.privacy_policy" = "プライバシーポリシー";
 "pro.upgrade.terms_of_use" = "利用規約";
 "pro.period.1day" = "1日間";
