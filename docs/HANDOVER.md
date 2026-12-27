@@ -1020,3 +1020,13 @@
 
 **参照:** `git show 8223e05` / `git log -1 8223e05`
 
+
+<!-- handover:auto:787b7dfde7b0e6f3b2be14ba692d25bfb47770fd -->
+### 2026-12-27 20:55:10 +0900 — `787b7df` — main
+
+**件名:** TinyRiff 2.1.0 (163): default preview sound to PianoConcert
+
+**作者:** tone <tone@tonem4max.local>
+
+**参照:** `git show 787b7df` / `git log -1 787b7df`
+
