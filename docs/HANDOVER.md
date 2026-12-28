@@ -1030,3 +1030,13 @@
 
 **参照:** `git show 787b7df` / `git log -1 787b7df`
 
+
+<!-- handover:auto:a046a2b1d76995c8501799fafb33f0717be2d266 -->
+### 2026-12-29 01:53:36 +0900 — `a046a2b` — main
+
+**件名:** Add build/ to .gitignore
+
+**作者:** tone <tone@tonem4max.local>
+
+**参照:** `git show a046a2b` / `git log -1 a046a2b`
+
